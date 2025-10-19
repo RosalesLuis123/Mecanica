@@ -1,0 +1,88 @@
+<div class="flex h-screen bg-gray-100 text-gray-800 font-sans">
+  <!-- Sidebar -->
+  <aside class="bg-gray-800 text-gray-200 w-64 flex flex-col shadow-xl">
+    <!-- Logo -->
+    <div class="h-16 flex items-center justify-center border-b border-gray-700">
+      <h1 class="text-lg font-bold tracking-wide text-yellow-400 flex items-center gap-2">
+        <span class="text-xl">⚙️</span> MECHSOLUTIONS
+      </h1>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="flex-1 mt-4 space-y-1">
+      <a routerLink="/home" routerLinkActive="bg-yellow-500/20 text-yellow-400"
+         class="flex items-center gap-3 px-5 py-3 rounded-md hover:bg-yellow-400/10 transition-all duration-200 font-semibold uppercase">
+        <span class="material-icons text-lg"></span> INICIO
+      </a>
+
+      <a routerLink="/cliente" routerLinkActive="bg-yellow-500/20 text-yellow-400"
+         class="flex items-center gap-3 px-5 py-3 rounded-md hover:bg-yellow-400/10 transition-all duration-200 font-semibold uppercase">
+        <span class="material-icons text-lg"></span> CLIENTES
+      </a>
+      <a routerLink="/auto" routerLinkActive="bg-yellow-500/20 text-yellow-400"
+         class="flex items-center gap-3 px-5 py-3 rounded-md hover:bg-yellow-400/10 transition-all duration-200 font-semibold uppercase">
+        <span class="material-icons text-lg"></span> AUTOS
+      </a>
+
+      <!-- Servicios -->
+      <div>
+        <button (click)="toggleServiciosMenu()"
+                class="flex items-center justify-between w-full px-5 py-3 rounded-md hover:bg-yellow-400/10 hover:text-yellow-400 transition-all duration-200 font-semibold uppercase">
+          <div class="flex items-center gap-3">
+            <span class="material-icons text-lg"></span> SERVICIOS
+          </div>
+          <span class="material-icons transition-transform duration-200"
+                [class.rotate-180]="serviciosMenuOpen"></span>
+        </button>
+
+        <div *ngIf="serviciosMenuOpen" class="ml-10 mt-1 space-y-1">
+          <a routerLink="/categoria" routerLinkActive="text-yellow-400"
+             class="block text-sm text-gray-400 hover:text-yellow-400 transition">Categorías Servicios</a>
+          <a routerLink="/servicio" routerLinkActive="text-yellow-400"
+             class="block text-sm text-gray-400 hover:text-yellow-400 transition">Servicios</a>
+        </div>
+      </div>
+
+      <a routerLink="/billing" routerLinkActive="bg-yellow-500/20 text-yellow-400"
+         class="flex items-center gap-3 px-5 py-3 rounded-md hover:bg-yellow-400/10 transition-all duration-200 font-semibold uppercase">
+        <span class="material-icons text-lg"></span> FACTURACIÓN
+      </a>
+    </nav>
+
+    <!-- Logout -->
+    <div class="p-4 border-t border-gray-700">
+      <button (click)="logout()"
+              class="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white py-2.5 rounded-lg font-semibold uppercase tracking-wide shadow-md transition-all duration-300">
+        <span class="material-icons text-sm">logout</span> SALIR
+      </button>
+    </div>
+  </aside>
+
+  <!-- Contenido principal -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+  <!-- Header -->
+<header class="bg-gray-800 text-gray-200 h-16 flex items-center justify-between px-6 border-b border-gray-700 shadow-md">
+  <h2 class="text-lg font-semibold text-yellow-400 uppercase">Panel de Control</h2>
+
+  <div class="flex items-center gap-3">
+    <div class="text-right">
+      <p class="text-sm font-semibold">{{ username }}</p>
+      <p class="text-xs text-gray-400">Administrador</p>
+    </div>
+    <div class="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center font-bold text-gray-900">
+      {{ userInitial }}
+    </div>
+  </div>
+</header>
+
+    <!-- Main -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Footer -->
+<footer class="bg-gray-800 text-gray-400 text-sm h-12 flex items-center justify-center border-t border-gray-700">
+  © 2025 <span class="text-yellow-400 font-bold ml-1">MECHSOLUTIONS</span>. Todos los derechos reservados.
+</footer>
+  </div>
+</div>

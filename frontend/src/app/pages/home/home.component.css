@@ -1,0 +1,31 @@
+.home-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+app-sidebar {
+  width: 220px;
+  background-color: #1f2937; /* gris oscuro */
+  color: white;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  background-color: #f9fafb;
+  overflow-y: auto;
+}
+
+app-footer {
+  background-color: #111827;
+  color: #9ca3af;
+  text-align: center;
+  padding: 10px;
+}

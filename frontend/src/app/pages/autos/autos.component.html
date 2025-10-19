@@ -1,0 +1,89 @@
+<div class="space-y-6 p-6">
+  <h2 class="text-2xl font-bold text-gray-800">Gestión de Autos</h2>
+
+  <button (click)="openModal()" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded">
+    + Añadir Auto
+  </button>
+
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    (input)="filterAutos()"
+    placeholder="Buscar autos..."
+    class="border px-3 py-2 rounded w-full mt-3 focus:ring-2 focus:ring-yellow-400"
+  />
+
+  <div class="overflow-x-auto bg-white p-4 rounded-lg shadow-md mt-4">
+    <table class="w-full table-auto">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="px-4 py-2 text-left">Placa</th>
+          <th class="px-4 py-2 text-left">Indicativo-Radicatoria</th>
+          <th class="px-4 py-2 text-left">Marca</th>
+          <th class="px-4 py-2 text-left">Modelo</th>
+          <th class="px-4 py-2 text-left">Cliente</th>
+          <th class="px-4 py-2 text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let auto of autosFiltrados" class="hover:bg-yellow-50 border-b">
+          <td class="px-4 py-2">{{ auto.placa }}</td>
+          <td class="px-4 py-2">{{ auto.indicativo }}</td>
+          <td class="px-4 py-2">{{ auto.marca }}</td>
+          <td class="px-4 py-2">{{ auto.modelo }}</td>
+          <td class="px-4 py-2">{{ getClienteNombre(auto.cliente) }}</td>
+          <td class="px-4 py-2 text-center space-x-2">
+            <button (click)="openModal(auto)" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded">✏️</button>
+            <button (click)="confirmDelete(auto.id!)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">🗑️</button>
+          </td>
+        </tr>
+        <tr *ngIf="autosFiltrados.length === 0">
+          <td colspan="5" class="text-center text-gray-500 py-4">No hay autos registrados</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MODAL -->
+  <div *ngIf="modalOpen" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-xl p-6 mx-4 overflow-y-auto max-h-[90vh]">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold">{{ editMode ? 'Editar Auto' : 'Registrar Auto' }}</h3>
+        <button (click)="closeModal()" class="text-gray-500 hover:text-gray-800">✕</button>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <input formControlName="placa" placeholder="Placa" class="border px-3 py-2 rounded" />
+        <input formControlName="marca" placeholder="Marca" class="border px-3 py-2 rounded" />
+        <input formControlName="modelo" placeholder="Modelo" class="border px-3 py-2 rounded" />
+        <input formControlName="tipo_auto" placeholder="Tipo de auto" class="border px-3 py-2 rounded" />
+        <input formControlName="indicativo" placeholder="Indicativo" class="border px-3 py-2 rounded" />
+
+        <div class="col-span-2">
+          <label class="block mb-1 font-medium">Cliente</label>
+          <input
+            type="text"
+            [(ngModel)]="clienteSearchTerm"
+            (input)="filterClientes()"
+            [ngModelOptions]="{standalone: true}"
+            placeholder="Buscar cliente..."
+            class="border px-3 py-2 rounded w-full mb-1"
+          />
+          <select formControlName="cliente" class="border px-3 py-2 rounded w-full">
+            <option [ngValue]="null">Seleccione un cliente</option>
+            <option *ngFor="let c of clientesFiltrados" [ngValue]="c">
+              {{ c.nombre }} — {{ c.ci }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-span-2 flex justify-end gap-2 mt-4">
+          <button type="button" (click)="closeModal()" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">Cancelar</button>
+          <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded">
+            {{ editMode ? 'Actualizar' : 'Guardar' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,92 @@
+<div class="space-y-6 p-6">
+  <h2 class="text-2xl font-bold text-gray-800">Categorías de Servicios</h2>
+
+  <!-- Botón Añadir categoría -->
+  <button (click)="openModal()" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded mb-4">
+    + Añadir categoría
+  </button>
+
+  <!-- Buscador y selector de items por página -->
+  <div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-4">
+    <div class="relative w-full max-w-md">
+      <span class="absolute left-3 top-2 text-gray-400">🔍</span>
+      <input
+        type="text"
+        placeholder="Buscar por Nombre o Descripción"
+        [(ngModel)]="searchTerm"
+        (input)="filterCategorias()"
+        class="border px-10 py-2 rounded w-full focus:outline-none focus:ring-2 focus:ring-yellow-400"
+      />
+    </div>
+    <select [(ngModel)]="itemsPerPage" (change)="changeItemsPerPage(itemsPerPage)" class="border px-3 py-2 rounded">
+      <option *ngFor="let option of itemsPerPageOptions" [value]="option">{{ option }}</option>
+    </select>
+  </div>
+
+  <!-- Tabla de categorías -->
+  <div class="overflow-x-auto bg-white p-4 rounded-lg shadow-md">
+    <table class="w-full text-left table-auto">
+      <thead class="bg-gray-100">
+        <tr>
+          <th (click)="sortCategorias('nombre')" class="px-4 py-2 border-b cursor-pointer">Nombre</th>
+          <th class="px-4 py-2 border-b">Descripción</th>
+          <th class="px-4 py-2 border-b">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let categoria of paginatedCategorias" class="odd:bg-gray-50 even:bg-white hover:bg-yellow-50 transition-colors duration-200">
+          <td class="px-4 py-2">{{ categoria.nombre }}</td>
+          <td class="px-4 py-2">{{ categoria.descripcion }}</td>
+          <td class="px-4 py-2 space-x-2 text-center">
+            <button (click)="edit(categoria)" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded">✏️</button>
+            <button (click)="confirmDelete(categoria.id!)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">🗑️</button>
+          </td>
+        </tr>
+        <tr *ngIf="paginatedCategorias.length === 0">
+          <td colspan="3" class="text-center py-4 text-gray-500">No hay resultados</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginación -->
+  <div class="flex justify-center items-center gap-2 mt-4 flex-wrap">
+    <button (click)="changePage(1)" [disabled]="currentPage===1" class="px-3 py-1 bg-gray-200 rounded disabled:opacity-50">Primera</button>
+    <button (click)="changePage(currentPage - 1)" [disabled]="currentPage===1" class="px-3 py-1 bg-gray-200 rounded disabled:opacity-50">Anterior</button>
+    <span *ngFor="let page of [].constructor(totalPages); let i = index">
+      <button (click)="changePage(i+1)"
+              [class.bg-yellow-500]="currentPage===i+1"
+              [class.text-white]="currentPage===i+1"
+              class="px-3 py-1 rounded hover:bg-yellow-300">{{ i+1 }}</button>
+    </span>
+    <button (click)="changePage(currentPage + 1)" [disabled]="currentPage===totalPages" class="px-3 py-1 bg-gray-200 rounded disabled:opacity-50">Siguiente</button>
+    <button (click)="changePage(totalPages)" [disabled]="currentPage===totalPages" class="px-3 py-1 bg-gray-200 rounded disabled:opacity-50">Última</button>
+  </div>
+
+  <!-- Modal Crear/Editar -->
+  <div *ngIf="modalOpen" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 transform scale-95 animate-fade-in">
+      <h3 class="text-xl font-bold mb-4">{{ editMode ? 'Editar categoría' : 'Añadir categoría' }}</h3>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+        <input type="text" placeholder="Nombre" formControlName="nombre" class="border px-3 py-2 rounded w-full"/>
+        <input type="text" placeholder="Descripción" formControlName="descripcion" class="border px-3 py-2 rounded w-full"/>
+        <div class="flex justify-end space-x-2 mt-2">
+          <button type="button" (click)="closeModal()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded">Cancelar</button>
+          <button type="submit" class="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded">{{ editMode ? 'Actualizar' : 'Agregar' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Confirmar Eliminar -->
+  <div *ngIf="deleteModalOpen" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-sm p-6 text-center transform scale-95 animate-fade-in">
+      <h3 class="text-xl font-bold mb-4 text-red-600">¿Eliminar categoría?</h3>
+      <p class="mb-6 text-gray-600">Esta acción no se puede deshacer. ¿Deseas continuar?</p>
+      <div class="flex justify-center gap-4">
+        <button (click)="cancelDelete()" class="px-4 py-2 bg-gray-300 hover:bg-gray-400 rounded">Cancelar</button>
+        <button (click)="deleteConfirmed()" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
